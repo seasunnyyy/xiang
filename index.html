@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自恋特质自我筛查</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 45px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-screen {
+            text-align: center;
+        }
+
+        .welcome-screen h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .welcome-screen p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .quiz-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e8e8e8;
+            border-radius: 4px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 0.95em;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            color: #1a1a2e;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 35px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            color: #555;
+            background: white;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5ff 100%);
+            transform: translateX(6px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.15);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.01);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .result-screen {
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .result-title {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .result-score {
+            font-size: 1.3em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .result-description {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+
+        .chart-section {
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5ff 100%);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .chart-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-align: center;
+        }
+
+        .bar-chart {
+            margin-bottom: 20px;
+        }
+
+        .bar-item {
+            margin-bottom: 18px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 24px;
+            background: #e8e8e8;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 12px;
+            transition: width 0.8s ease;
+        }
+
+        .guidance-section {
+            background: #e8f4fd;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .guidance-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1976d2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guidance-item {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .guidance-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .guidance-item-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .guidance-item-content {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.02em;
+        }
+
+        .resource-section {
+            background: #fff9c4;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .resource-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f57f17;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .resource-list li {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.02em;
+        }
+
+        .resource-list li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #f57f17;
+            font-weight: bold;
+            font-size: 1.4em;
+            line-height: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .button {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .button-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .neutral-type .result-title {
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .low-type .result-title {
+            background: linear-gradient(90deg, #f9ca24, #f0932b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .moderate-type .result-title {
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .significant-type .result-title {
+            background: linear-gradient(90deg, #fd79a8, #e84393);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .consistency-warning {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            color: #c62828;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .welcome-screen h1 {
+                font-size: 1.8em;
+            }
+
+            .question-text {
+                font-size: 1.2em;
+            }
+
+            .option {
+                padding: 14px 18px;
+                font-size: 0.95em;
+            }
+
+            .result-title {
+                font-size: 1.6em;
+            }
+
+            .result-icon {
+                font-size: 3.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 欢迎界面 -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <h1>📊 自恋特质自我筛查</h1>
+            <p>这是一个基于心理测量学原理设计的自我了解工具。<br>
+            它可以帮助您客观认识自己的性格特质和内在动机模式。</p>
+            
+            <div class="disclaimer">
+                <strong>⚠️ 重要提示</strong>
+                本工具仅为自我筛查与自我了解，不能替代专业心理诊断。<br>
+                任何结果都不应被视为医疗建议或临床诊断结论。<br>
+                如果您对结果感到困扰或需要专业指导，建议咨询合格的心理健康专业人士。
+            </div>
+            
+            <p style="text-align: left; font-size: 1em; color: #666; margin-bottom: 25px;">
+                <strong>本筛查将从以下维度进行评估：</strong><br><br>
+                • <strong>自我认知</strong> - 对自身能力的认知方式和成就评价<br>
+                • <strong>寻求关注</strong> - 对认可、赞扬和关注的敏感程度<br>
+                • <strong>人际共情</strong> - 理解和关心他人感受的能力<br>
+                • <strong>特权认知</strong> - 认为自己应得特殊待遇的程度<br>
+                • <strong>人际反应</strong> - 对他人成就和不同观点的反应方式
+            </p>
+            
+            <p style="font-size: 0.95em; color: #888; margin-bottom: 30px;">
+                共30道题目，预计需要6-10分钟完成。<br>
+                请根据您<strong>近一个月的实际情况</strong>，诚实作答。<br>
+                题目包含重复检查，以确保回答的一致性。
+            </p>
+            
+            <button class="button" onclick="startQuiz()">开始筛查</button>
+        </div>
+
+        <!-- 测试界面 -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-number" id="questionNumber">问题 1/30</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <!-- 结果界面 -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-header">
+                <span class="result-icon" id="resultIcon"></span>
+                <h2 class="result-title" id="resultTitle"></h2>
+                <div class="result-score" id="resultScore"></div>
+                <p class="result-description" id="resultDescription"></p>
+            </div>
+
+            <div class="consistency-warning" id="consistencyWarning"></div>
+
+            <div class="chart-section">
+                <h3 class="chart-title">📈 五维度分析</h3>
+                <div class="bar-chart" id="barChart"></div>
+            </div>
+
+            <div class="guidance-section">
+                <h3 class="guidance-title">💡 自我提升建议</h3>
+                
+                <div class="guidance-item">
+                    <h4 class="guidance-item-title">🎯 认识自我优势</h4>
+                    <div class="guidance-item-content" id="strengthsAdvice"></div>
+                </div>
+
+                <div class="guidance-item">
+                    <h4 class="guidance-item-title">🌱 成长空间探索</h4>
+                    <div class="guidance-item-content" id="growthAdvice"></div>
+                </div>
+
+                <div class="guidance-item">
+                    <h4 class="guidance-item-title">🤝 人际关系建议</h4>
+                    <div class="guidance-item-content" id="relationshipAdvice"></div>
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h3 class="resource-title">📚 专业资源</h3>
+                <ul class="resource-list">
+                    <li>如果您想深入了解自己，建议阅读《非暴力沟通》《情商》等书籍</li>
+                    <li>正念冥想和自我反思日记可以帮助提升自我觉察能力</li>
+                    <li>专业心理咨询可以帮助您更深入地了解自己的性格特质</li>
+                    <li>参加团体心理成长活动，在安全的环境中练习人际交往</li>
+                    <li>保持开放的学习心态，接受他人的建设性反馈</li>
+                </ul>
+            </div>
+
+            <div class="button-group">
+                <button class="button" onclick="restartQuiz()">重新测试</button>
+                <button class="button button-secondary" onclick="downloadResult()">保存结果</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 题库 - 30道题
+        // DSM-5标准覆盖：夸大(1,6,11,16,21), 寻求关注(2,7,12,17,22), 
+        // 缺乏共情(3,8,13,18,23), 特权感(4,9,14,19,24), 傲慢(5,10,15,20,25)
+        // 测谎题：26,27,28,29,30
+        const questions = [
+            // 夸大维度 - 第一人称简单陈述
+            {
+                question: "我比大多数人更优秀",
+                dimension: "selfCognition",
+                reverse: false,
+                category: "exaggeration"
+            },
+            {
+                question: "我做的事情比大多数人都好",
+                dimension: "selfCognition",
+                reverse: false,
+                category: "exaggeration"
+            },
+            {
+                question: "我知道自己有什么不足",
+                dimension: "selfCognition",
+                reverse: true,
+                category: "exaggeration"
+            },
+            {
+                question: "我取得了很多成就",
+                dimension: "selfCognition",
+                reverse: false,
+                category: "exaggeration"
+            },
+            {
+                question: "我有能力完成很多重要的事情",
+                dimension: "selfCognition",
+                reverse: false,
+                category: "exaggeration"
+            },
+            {
+                question: "我只是一个普通人",
+                dimension: "selfCognition",
+                reverse: true,
+                category: "exaggeration"
+            },
+            // 寻求关注维度
+            {
+                question: "我希望得到更多人的认可",
+                dimension: "seekAttention",
+                reverse: false,
+                category: "attention"
+            },
+            {
+                question: "我喜欢成为大家关注的焦点",
+                dimension: "seekAttention",
+                reverse: false,
+                category: "attention"
+            },
+            {
+                question: "我经常希望别人注意到我",
+                dimension: "seekAttention",
+                reverse: false,
+                category: "attention"
+            },
+            {
+                question: "当没有人表扬我时，我会感到失落",
+                dimension: "seekAttention",
+                reverse: false,
+                category: "attention"
+            },
+            {
+                question: "我很在意别人对我的看法",
+                dimension: "seekAttention",
+                reverse: false,
+                category: "attention"
+            },
+            {
+                question: "我不太在意别人是否注意我",
+                dimension: "seekAttention",
+                reverse: true,
+                category: "attention"
+            },
+            // 缺乏共情维度
+            {
+                question: "我经常理解他人的感受",
+                dimension: "empathy",
+                reverse: true,
+                category: "empathy"
+            },
+            {
+                question: "当朋友难过时，我会关心他们",
+                dimension: "empathy",
+                reverse: true,
+                category: "empathy"
+            },
+            {
+                question: "我很少关心别人的感受",
+                dimension: "empathy",
+                reverse: false,
+                category: "empathy"
+            },
+            {
+                question: "我觉得自己的感受比别人的更重要",
+                dimension: "empathy",
+                reverse: false,
+                category: "empathy"
+            },
+            {
+                question: "我很难理解别人的困难",
+                dimension: "empathy",
+                reverse: false,
+                category: "empathy"
+            },
+            {
+                question: "我愿意帮助遇到困难的人",
+                dimension: "empathy",
+                reverse: true,
+                category: "empathy"
+            },
+            // 特权感维度
+            {
+                question: "我认为自己应该享受一些特殊待遇",
+                dimension: "entitlement",
+                reverse: false,
+                category: "entitlement"
+            },
+            {
+                question: "我觉得别人应该优先考虑我的需求",
+                dimension: "entitlement",
+                reverse: false,
+                category: "entitlement"
+            },
+            {
+                question: "我常常觉得别人应该满足我的要求",
+                dimension: "entitlement",
+                reverse: false,
+                category: "entitlement"
+            },
+            {
+                question: "我觉得遵守普通规则对我来说没有必要",
+                dimension: "entitlement",
+                reverse: false,
+                category: "entitlement"
+            },
+            {
+                question: "我觉得每个人都应该对我好一点",
+                dimension: "entitlement",
+                reverse: false,
+                category: "entitlement"
+            },
+            {
+                question: "我愿意遵守大家的共同规则",
+                dimension: "entitlement",
+                reverse: true,
+                category: "entitlement"
+            },
+            // 傲慢维度
+            {
+                question: "当别人批评我时，我会很生气",
+                dimension: "arrogance",
+                reverse: false,
+                category: "arrogance"
+            },
+            {
+                question: "我觉得持不同意见的人不够聪明",
+                dimension: "arrogance",
+                reverse: false,
+                category: "arrogance"
+            },
+            {
+                question: "当别人取得成就时，我很少为他们高兴",
+                dimension: "arrogance",
+                reverse: false,
+                category: "arrogance"
+            },
+            {
+                question: "我认为我的观点总是对的",
+                dimension: "arrogance",
+                reverse: false,
+                category: "arrogance"
+            },
+            {
+                question: "我很少承认自己的错误",
+                dimension: "arrogance",
+                reverse: false,
+                category: "arrogance"
+            },
+            {
+                question: "我能接受别人的不同意见",
+                dimension: "arrogance",
+                reverse: true,
+                category: "arrogance"
+            },
+            // 测谎题/一致性检查
+            {
+                question: "我会按时完成承诺的事情",
+                dimension: "lie1",
+                reverse: true,
+                category: "lie",
+                expected: "agree"
+            },
+            {
+                question: "我说过的话基本都是真实的",
+                dimension: "lie2",
+                reverse: true,
+                category: "lie",
+                expected: "agree"
+            },
+            {
+                question: "我从来没有偷过别人的东西",
+                dimension: "lie3",
+                reverse: true,
+                category: "lie",
+                expected: "agree"
+            },
+            {
+                question: "我会认真听别人把话说完",
+                dimension: "lie4",
+                reverse: true,
+                category: "lie",
+                expected: "agree"
+            },
+            {
+                question: "我经常帮助别人而不求回报",
+                dimension: "lie5",
+                reverse: true,
+                category: "lie",
+                expected: "agree"
+            }
+        ];
+
+        // 维度名称映射
+        const dimensionNames = {
+            selfCognition: "自我认知",
+            seekAttention: "寻求关注",
+            empathy: "人际共情",
+            entitlement: "特权认知",
+            arrogance: "人际反应"
+        };
+
+        // 结果配置
+        const resultTypes = {
+            neutral: {
+                title: "平衡型特质",
+                icon: "⚖️",
+                type: "neutral-type",
+                description: "您的特质分布较为均衡，展现出健康稳定的心理状态。您能够在自我认知与他人感受之间找到良好的平衡点，既能够客观认识自己的长处和短处，也能理解和尊重他人的需求和感受。这种平衡特质有助于建立长久健康的人际关系，同时保持积极的自我成长动力。",
+                strengthsAdvice: "您拥有稳定的自我认知和良好的人际交往能力。继续保持这种平衡，让自己在个人成长和人际关系中都获得满足感。您的共情能力和自我觉察能力是宝贵的优势。",
+                growthAdvice: "继续保持开放的学习心态，接受新观点。当遇到挑战时，可以尝试从多个角度思考问题。定期进行自我反思，帮助自己保持成长。",
+                relationshipAdvice: "您在人际关系中表现出良好的倾听和沟通能力。继续保持对他人的尊重和关心，同时也要学会表达自己的需求和感受。健康的关系需要双方的努力和理解。"
+            },
+            low: {
+                title: "自主型特质",
+                icon: "🌱",
+                type: "low-type",
+                description: "您展现出较强的自主性和独立性特质。您倾向于依靠自己的判断和内在驱动力，对他人评价的敏感度相对较低。这种特质使您在追求个人目标时能够保持专注，但也可能导致在某些社交场合中需要更多的主动和开放。",
+                strengthsAdvice: "您的独立性是宝贵的优势，能够在复杂环境中保持自我。强大的内在动力可以帮助您实现个人目标。学会更好地表达自己，让他人了解您的想法和需求。",
+                growthAdvice: "可以尝试适度参与更多的社交活动，锻炼与他人的互动能力。学习更敏锐地察觉他人的情绪和需求，这将有助于提升您的人际交往技能。",
+                relationshipAdvice: "在关系中，尝试更多地表达关心和共情。主动询问对方的感受，而不仅仅关注自己的需求。建立深度的人际关系会带来更多的情感支持。"
+            },
+            moderate: {
+                title: "自我表达型特质",
+                icon: "✨",
+                type: "moderate-type",
+                description: "您展现出适度的自我表达倾向和一定的认可需求。您希望自己的能力和想法能够被看到和认可，这种特质在很多时候是积极的表现，能够推动个人成长和社交互动。同时在平衡自我需求与他人感受方面，您有进一步发展的空间。",
+                strengthsAdvice: "您的自我表达能力很强，能够清晰展示自己的想法和能力。适度的认可需求可以转化为积极的动力。学会更好地管理这种需求，让它成为成长的助推器而非压力。",
+                growthAdvice: "练习在表达自己的同时，也给予他人充分的时间和空间。学习倾听他人的观点，即使在意见不一致时也能保持尊重。定期进行自我反思，检查自己的表达方式是否平衡。",
+                relationshipAdvice: "在关系中，尝试更频繁地关心对方的感受和需求。当对方分享成就时，给予真诚的赞美。建立互惠互利的关系模式，让双方都能获得成长和支持。"
+            },
+            significant: {
+                title: "自我关注型特质",
+                icon: "🔔",
+                type: "significant-type",
+                description: "您的特质分析显示出对自我形象和外界认可较高的关注度。您可能常常期望获得特别的关注和认可，当期望未得到满足时容易产生失落或挫败感。这是一种相对常见的特质模式，认识到这一点是自我觉察和成长的第一步。通过练习和反思，这种特质是可以调整和发展的。",
+                strengthsAdvice: "您的自信和自我表达能力是可贵的特质。学会将这些特质引导到更积极的方向，比如用这种表达力去鼓励和帮助他人。将注意力从'获得认可'转向'创造价值'。",
+                growthAdvice: "练习降低对他人评价的过度敏感，培养内在的稳定性。每天尝试做一件不求回报的小事，帮助他人。学习倾听，练习在对话中让对方说完，再表达自己的想法。",
+                relationshipAdvice: "在关系中，将注意力从自己转移到对方身上。问自己'对方现在需要什么？'而不仅仅是'我需要什么？'当对方分享时，给予真诚的关注和认可。健康的关系建立在互相理解和尊重的基础上。"
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = {
+            selfCognition: 0,
+            seekAttention: 0,
+            empathy: 0,
+            entitlement: 0,
+            arrogance: 0
+        };
+        let userAnswers = [];
+        let consistencyScore = 0;
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `问题 ${currentQuestion + 1}/${questions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            // 使用李克特量表：非常不同意、不同意、同意、非常同意
+            const optionLabels = ["非常不同意", "不同意", "同意", "非常同意"];
+            
+            optionLabels.forEach((label, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = label;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectOption(optionIndex) {
+            const question = questions[currentQuestion];
+            let scoreValue;
+            
+            // 李克特量表计分：非常不同意=1, 不同意=2, 同意=3, 非常同意=4
+            // 反向计分题：需要反转分数
+            if (question.reverse) {
+                scoreValue = 4 - optionIndex;
+            } else {
+                scoreValue = optionIndex + 1;
+            }
+            
+            // 测谎题的特殊处理
+            if (question.category === "lie") {
+                // 测谎题期望"同意"或"非常同意"(索引2或3)
+                if (optionIndex >= 2) {
+                    consistencyScore++;
+                }
+            } else {
+                // 正常题目计分
+                scores[question.dimension] += scoreValue;
+            }
+            
+            userAnswers.push({
+                questionIndex: currentQuestion,
+                answer: optionIndex,
+                score: scoreValue
+            });
+            
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            // 计算平均分数（排除测谎题）
+            const dimensionValues = Object.values(scores);
+            const maxPossible = 5 * 4; // 每维度5题，每题最高4分
+            const totalScore = dimensionValues.reduce((a, b) => a + b, 0);
+            const avgScore = totalScore / 5; // 5个维度
+            const percentage = (avgScore / maxPossible) * 100 * 4; // 调整比例
+            
+            // 检查一致性
+            const consistencyWarning = document.getElementById('consistencyWarning');
+            if (consistencyScore < 3) {
+                consistencyWarning.style.display = 'block';
+                consistencyWarning.innerHTML = `
+                    <strong>⚠️ 注意：您的回答一致性较低</strong><br>
+                    这可能是由于作答随意、理解偏差或其他原因。
+                    建议您重新认真作答，以获得更准确的结果。
+                `;
+            } else {
+                consistencyWarning.style.display = 'none';
+            }
+            
+            let resultType;
+            if (percentage < 35) {
+                resultType = 'neutral';
+            } else if (percentage < 50) {
+                resultType = 'low';
+            } else if (percentage < 70) {
+                resultType = 'moderate';
+            } else {
+                resultType = 'significant';
+            }
+            
+            const result = resultTypes[resultType];
+            
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultScore').textContent = `综合指数: ${percentage.toFixed(1)}%`;
+            document.getElementById('resultDescription').textContent = result.description;
+            document.getElementById('strengthsAdvice').textContent = result.strengthsAdvice;
+            document.getElementById('growthAdvice').textContent = result.growthAdvice;
+            document.getElementById('relationshipAdvice').textContent = result.relationshipAdvice;
+            
+            document.getElementById('resultScreen').className = `result-screen ${result.type}`;
+            
+            drawBarChart();
+            
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function drawBarChart() {
+            const maxScore = 5 * 4;
+            const barChart = document.getElementById('barChart');
+            barChart.innerHTML = '';
+            
+            const dimensions = [
+                { key: 'selfCognition', label: '自我认知' },
+                { key: 'seekAttention', label: '寻求关注' },
+                { key: 'empathy', label: '人际共情' },
+                { key: 'entitlement', label: '特权认知' },
+                { key: 'arrogance', label: '人际反应' }
+            ];
+            
+            dimensions.forEach(dim => {
+                const value = scores[dim.key];
+                const percentage = (value / maxScore) * 100;
+                
+                const barItem = document.createElement('div');
+                barItem.className = 'bar-item';
+                
+                const barLabel = document.createElement('div');
+                barLabel.className = 'bar-label';
+                barLabel.innerHTML = `<span>${dim.label}</span><span>${value}/${maxScore}</span>`;
+                
+                const barBg = document.createElement('div');
+                barBg.className = 'bar-bg';
+                
+                const barFill = document.createElement('div');
+                barFill.className = 'bar-fill';
+                barFill.style.width = `${percentage}%`;
+                
+                barBg.appendChild(barFill);
+                barItem.appendChild(barLabel);
+                barItem.appendChild(barBg);
+                barChart.appendChild(barItem);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = {
+                selfCognition: 0,
+                seekAttention: 0,
+                empathy: 0,
+                entitlement: 0,
+                arrogance: 0
+            };
+            userAnswers = [];
+            consistencyScore = 0;
+            
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('resultScreen').className = 'result-screen';
+        }
+
+        function downloadResult() {
+            const resultTitle = document.getElementById('resultTitle').textContent;
+            const resultScore = document.getElementById('resultScore').textContent;
+            const resultDescription = document.getElementById('resultDescription').textContent;
+            
+            const consistencyWarning = document.getElementById('consistencyWarning');
+            const warningText = consistencyWarning.style.display !== 'none' ? 
+                `\n\n⚠️ 注意：回答一致性较低，建议重新作答以获得更准确结果。` : '';
+            
+            const content = `
+自恋特质自我筛查结果
+===================
+
+${resultTitle}
+${resultScore}
+
+结果描述:
+${resultDescription}
+${warningText}
+
+维度得分:
+自我认知: ${scores.selfCognition}/20
+寻求关注: ${scores.seekAttention}/20
+人际共情: ${scores.empathy}/20
+特权认知: ${scores.entitlement}/20
+人际反应: ${scores.arrogance}/20
+
+-------------------
+⚠️ 重要提示:
+本工具仅为自我筛查，不能替代专业心理诊断。
+任何结果都不应被视为医疗建议或临床诊断结论。
+如果需要专业指导，建议咨询合格的心理健康专业人士。
+
+生成时间: ${new Date().toLocaleString()}
+            `;
+            
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '自恋特质筛查结果.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
